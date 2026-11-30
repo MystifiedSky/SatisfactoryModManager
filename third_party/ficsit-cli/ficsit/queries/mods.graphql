@@ -1,0 +1,17 @@
+# @genqlient(omitempty: true)
+query Mods ($filter: ModFilter) {
+    mods: getMods (filter: $filter) {
+        count
+        mods {
+            id
+            name
+            mod_reference
+            last_version_date
+            created_at
+            views
+            downloads
+            popularity
+            hotness
+        }
+    }
+}

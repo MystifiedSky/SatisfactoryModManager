@@ -39,6 +39,7 @@ require (
 	aead.dev/minisign v0.3.0 // indirect
 	git.sr.ht/~jackmordaunt/go-toast/v2 v2.0.3 // indirect
 	github.com/Khan/genqlient v0.8.1 // indirect
+	github.com/Microsoft/go-winio v0.6.2 // indirect
 	github.com/alessio/shellescape v1.4.2 // indirect
 	github.com/andybalholm/brotli v1.0.6 // indirect
 	github.com/avast/retry-go v3.0.0+incompatible // indirect
@@ -106,3 +107,6 @@ require (
 	modernc.org/memory v1.11.0 // indirect
 	modernc.org/sqlite v1.39.1 // indirect
 )
+
+// coderandhiker/ficsit-cli commit 84e29f70831fc7c03d49d977eecd74a2c39837df with Windows SSH agent I/O support.
+replace github.com/satisfactorymodding/ficsit-cli => ./third_party/ficsit-cli

@@ -1,0 +1,28 @@
+query GetMod ($modId: String!) {
+    mod: getModByIdOrReference(modIdOrReference: $modId) {
+        id
+        mod_reference
+        name
+        views
+        downloads
+        authors {
+            role
+            user {
+                username
+            }
+        }
+        compatibility {
+            EA {
+                note
+                state
+            }
+            EXP {
+                note
+                state
+            }
+        }
+        full_description
+        source_url
+        created_at
+    }
+}
