@@ -93,7 +93,8 @@
     const forPath = path;
     const forPickerId = pickerId;
     try {
-      let { isValidInstall } = await TryPick(pickerId, path + pathSeparator);
+      const directoryPath = forPath.endsWith(pathSeparator) ? forPath : forPath + pathSeparator;
+      let { isValidInstall } = await TryPick(forPickerId, directoryPath);
       // If the path has changed since the request was made,
       // or the picker has been stopped, ignore the response
       if (path !== forPath || pickerId !== forPickerId) {
@@ -162,7 +163,8 @@
 
   function select(item: ficsitcli.PickerDirectory) {
     valid = item.isValidInstall;
-    path = item.path;
+    const selectedPath = item.path;
+    path = isLocalPath || selectedPath.endsWith('/') ? selectedPath : selectedPath + '/';
   }
 
   // If the path is root and it is a valid install, don't list contents of root
